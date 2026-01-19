@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanvi ❤️ Yuvraj</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 35px 45px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    animation: pop 1s ease;
+    z-index: 10;
+  }
+
+  @keyframes pop {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+  }
+
+  h1 {
+    color: #ff4d6d;
+    animation: float 2s infinite;
+  }
+
+  @keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #eee;
+  }
+
+  .music {
+    background: #ff8fab;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: fall 5s linear infinite;
+  }
+
+  @keyframes fall {
+    0% {top: -10%; opacity: 1;}
+    100% {top: 110%; opacity: 0;}
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="song" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<div class="card" id="card">
+  <h1>Sanvi ❤️ Yuvraj</h1>
+  <p>Yuvraj, you make my world brighter 🥰</p>
+  <p>So I have one important question…</p>
+
+  <button class="music" onclick="playMusic()">Play our song 🎶</button><br>
+
+  <button id="yes">Yes 😘</button>
+  <button id="no">No 🙃</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const card = document.getElementById("card");
+  const song = document.getElementById("song");
+
+  function playMusic() {
+    song.play();
+  }
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    card.innerHTML = `
+      <h1>YAYYY YUVRAJ 🥰💖</h1>
+      <p>You’re officially Sanvi’s Valentine 😘</p>
+      <p>I can’t wait to make memories with you 💕</p>
+      <p>Happy Valentine’s Day 🍫🌹</p>
+    `;
+  });
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
