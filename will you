@@ -1,0 +1,72 @@
+import { useState } from "react";
+import Confetti from "react-confetti";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Heart } from "lucide-react";
+
+export default function ValentinePage() {
+  const [yes, setYes] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [noPos, setNoPos] = useState({ x: 0, y: 0 });
+
+  const moveNo = () => {
+    setNoPos({
+      x: Math.random() * 200 - 100,
+      y: Math.random() * 200 - 100,
+    });
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-200 via-rose-200 to-red-200 overflow-hidden">
+      {showConfetti && <Confetti />}
+      <Card className="p-8 shadow-2xl rounded-2xl text-center backdrop-blur bg-white/70"
+        <CardContent>
+          {!yes ? (
+            <>
+              <motion.h1
+                animate={{ y: [0, -8, 0] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="text-3xl font-bold mb-4"
+              >
+                Will you be my Valentine? 💕
+              </motion.h1>
+
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ repeat: Infinity, duration: 1.5 }}
+                className="flex justify-center mb-4"
+              >
+                <Heart className="w-12 h-12" />
+              </motion.div>
+
+              <div className="flex gap-6 justify-center mt-6">
+                <Button onClick={() => { setYes(true); setShowConfetti(true); }} className="text-lg px-6">
+                  Yes 😘
+                </Button>
+
+                <motion.div animate={{ x: noPos.x, y: noPos.y }}>
+                  <Button
+                    variant="outline"
+                    onMouseEnter={moveNo}
+                    className="text-lg px-6"
+                  >
+                    No 🙃
+                  </Button>
+                </motion.div>
+              </div>
+            </>
+          ) : (
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
+              <h1 className="text-3xl font-bold mb-4">YAYYY 🥰</h1>
+              <p className="text-lg">Now you're officially my Valentine 💖</p>
+              <p className="mt-2">Get ready for lots of love, hugs & chocolates 🍫</p>
+            </motion.div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
